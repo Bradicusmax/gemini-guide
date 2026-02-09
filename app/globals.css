@@ -1,0 +1,266 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Royal Blue Primary Palette */
+  --royal-blue: #0066FF;
+  --royal-blue-dark: #0052CC;
+  --royal-blue-light: #3385FF;
+  --royal-blue-pale: #E6F0FF;
+  
+  /* Soft Brutalism Neutrals */
+  --background: #FAFBFC;
+  --foreground: #0A1628;
+  --card: #FFFFFF;
+  --card-foreground: #0A1628;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A1628;
+  
+  /* Primary uses Royal Blue */
+  --primary: #0066FF;
+  --primary-foreground: #FFFFFF;
+  
+  /* Secondary - Muted blue-gray */
+  --secondary: #F0F4F8;
+  --secondary-foreground: #1E3A5F;
+  
+  /* Muted tones */
+  --muted: #E8EDF2;
+  --muted-foreground: #5A6B7D;
+  
+  /* Accent - lighter royal blue */
+  --accent: #E6F0FF;
+  --accent-foreground: #0052CC;
+  
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  
+  /* Borders - sharp for brutalism */
+  --border: #D1D9E6;
+  --input: #D1D9E6;
+  --ring: #0066FF;
+  
+  /* Chart colors */
+  --chart-1: #0066FF;
+  --chart-2: #10B981;
+  --chart-3: #F59E0B;
+  --chart-4: #8B5CF6;
+  --chart-5: #EC4899;
+  
+  /* Soft brutalism: sharper corners */
+  --radius: 0.25rem;
+  
+  /* Role-specific colors */
+  --entrepreneur: #10B981;
+  --executive: #8B5CF6;
+  --creative: #F59E0B;
+  
+  /* Sidebar */
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0A1628;
+  --sidebar-primary: #0066FF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E6F0FF;
+  --sidebar-accent-foreground: #0052CC;
+  --sidebar-border: #D1D9E6;
+  --sidebar-ring: #0066FF;
+}
+
+.dark {
+  --background: #0A1628;
+  --foreground: #F0F4F8;
+  --card: #132238;
+  --card-foreground: #F0F4F8;
+  --popover: #132238;
+  --popover-foreground: #F0F4F8;
+  --primary: #3385FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #1E3A5F;
+  --secondary-foreground: #F0F4F8;
+  --muted: #1E3A5F;
+  --muted-foreground: #94A3B8;
+  --accent: #1E3A5F;
+  --accent-foreground: #3385FF;
+  --destructive: #EF4444;
+  --destructive-foreground: #FFFFFF;
+  --border: #2D4A6F;
+  --input: #2D4A6F;
+  --ring: #3385FF;
+  --chart-1: #3385FF;
+  --chart-2: #34D399;
+  --chart-3: #FBBF24;
+  --chart-4: #A78BFA;
+  --chart-5: #F472B6;
+  --sidebar: #132238;
+  --sidebar-foreground: #F0F4F8;
+  --sidebar-primary: #3385FF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1E3A5F;
+  --sidebar-accent-foreground: #3385FF;
+  --sidebar-border: #2D4A6F;
+  --sidebar-ring: #3385FF;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Custom colors */
+  --color-royal-blue: var(--royal-blue);
+  --color-royal-blue-dark: var(--royal-blue-dark);
+  --color-royal-blue-light: var(--royal-blue-light);
+  --color-royal-blue-pale: var(--royal-blue-pale);
+  --color-entrepreneur: var(--entrepreneur);
+  --color-executive: var(--executive);
+  --color-creative: var(--creative);
+  
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+    outline-color: rgb(from var(--color-ring) r g b / 0.5);
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Soft Brutalism Utilities */
+.brutalist-shadow {
+  box-shadow: 4px 4px 0 0 rgba(0, 102, 255, 0.15);
+}
+
+.brutalist-shadow-dark {
+  box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.2);
+}
+
+.brutalist-border {
+  border: 2px solid var(--foreground);
+}
+
+.brutalist-card {
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0 0 var(--border);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.brutalist-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 0 var(--border);
+}
+
+/* Section scroll animations */
+.scroll-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Geometric background patterns */
+.geometric-pattern {
+  background-image: 
+    linear-gradient(45deg, transparent 45%, var(--royal-blue-pale) 45%, var(--royal-blue-pale) 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--royal-blue-pale) 45%, var(--royal-blue-pale) 55%, transparent 55%);
+  background-size: 60px 60px;
+}
+
+/* Text balance for better typography */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Role-specific accent borders */
+.border-entrepreneur {
+  border-left: 4px solid var(--entrepreneur);
+}
+
+.border-executive {
+  border-left: 4px solid var(--executive);
+}
+
+.border-creative {
+  border-left: 4px solid var(--creative);
+}
+
+/* Focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbar but keep functionality */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Checkbox check animation */
+@keyframes ping-once {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.animate-ping-once {
+  animation: ping-once 0.4s cubic-bezier(0, 0, 0.2, 1) forwards;
+}
